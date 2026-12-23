@@ -59,17 +59,20 @@ footer a{display:inline-block;padding:12px;color:var(--k);font-weight:600;text-u
 <main>
 <h2>Choose your shop</h2>
 <nav aria-label="Book at a Brazabarber shop">
-<a id="mermaid" href="https://booksy.com/en-au/5339_brazabarber-mermaid-beach_barbers_33815_q-supercentre" target="_blank" rel="noopener"><span><b>Mermaid Beach</b><small>Shop 2/2570 Gold Coast Hwy</small></span><i>Book now</i></a>
-<a id="nerang" href="https://booksy.com/en-au/8312_brazabarber-nerang_barbers_34355_southern-lamington" target="_blank" rel="noopener"><span><b>Nerang</b><small>23 Price St</small></span><i>Book now</i></a>
-<a id="robina" href="https://brazabarberrobina.booksy.com/a" target="_blank" rel="noopener"><span><b>Robina</b><small>1/53 Arbour Ave</small></span><i>Book now</i></a>
+<a id="mermaid" data-event="BookingClick_MermaidBeach" href="https://booksy.com/en-au/5339_brazabarber-mermaid-beach_barbers_33815_q-supercentre" target="_blank" rel="noopener"><span><b>Mermaid Beach</b><small>Shop 2/2570 Gold Coast Hwy</small></span><i>Book now</i></a>
+<a id="nerang" data-event="BookingClick_Nerang" href="https://booksy.com/en-au/8312_brazabarber-nerang_barbers_34355_southern-lamington" target="_blank" rel="noopener"><span><b>Nerang</b><small>23 Price St</small></span><i>Book now</i></a>
+<a id="robina" data-event="BookingClick_Robina" href="https://brazabarberrobina.booksy.com/a" target="_blank" rel="noopener"><span><b>Robina</b><small>1/53 Arbour Ave</small></span><i>Book now</i></a>
 </nav>
 </main>
 <footer><a href="https://www.instagram.com/brazabarber.au" target="_blank" rel="noopener">@brazabarber.au on Instagram</a></footer>
 <script>
-// Meta Pixel: clique no botão de cada unidade (não é agendamento confirmado)
+// Meta Pixel: evento geral e um evento por unidade (não é agendamento confirmado)
 document.querySelectorAll('nav a').forEach(function(a){
   a.addEventListener('click',function(){
-    if(window.fbq)fbq('trackCustom','BookingClick',{shop:a.querySelector('b').textContent});
+    if(!window.fbq)return;
+    var shop=a.querySelector('b').textContent;
+    fbq('trackCustom','BookingClick',{shop:shop});
+    fbq('trackCustom',a.dataset.event,{shop:shop});
   });
 });
 </script>
